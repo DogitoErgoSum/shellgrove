@@ -7,7 +7,7 @@ app="dist/Shellgrove.app"
 stage=$(mktemp -d .build/bundle.XXXXXX)
 bundle="$stage/Shellgrove.app"
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
-cp ".build/$mode/Explorer" "$bundle/Contents/MacOS/Explorer"
+cp ".build/$mode/Explorer" "$bundle/Contents/MacOS/Shellgrove"
 cp Resources/Info.plist "$bundle/Contents/"
 cp Resources/AppIcon.icns "$bundle/Contents/Resources/"
 cp -R Resources/Terminal "$bundle/Contents/Resources/"
