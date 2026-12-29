@@ -1,6 +1,8 @@
-# Shellgrove — macOS file manager with a built-in terminal
+# Shellgrove — Claude Code, Codex, and terminal sessions on macOS
 
-Keep your files, **Codex**, **Claude Code**, and shell sessions together in one tab per project. Start a test run in one repository, switch to another, then come back to the same working directory and terminal output.
+Manage multiple **Claude Code**, **Codex**, and **terminal sessions** in the same project. Each project gets its own tab, with your files above and your sessions below.
+
+Ask Claude Code to trace a bug, have Codex review a diff, and run tests in a terminal. Switch to another project while all three keep running. When you come back, your active session, working directory, and terminal output are right where you left them.
 
 ![Illustration of the Atlas project tab with a file browser above Terminal and Codex sessions, alongside a second project named Beacon](docs/images/project-tabs.png)
 
@@ -21,15 +23,20 @@ Choose **Open Project** (⌘O) or drop a folder onto the window. To open the cur
 
 For coding agents, install and sign in to the `codex` or `claude` CLI separately. Shellgrove looks in `~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, the app’s PATH, and standard system directories. The build downloads no dependencies.
 
-## Start a session in the right folder
+## Manage multiple sessions in one project
 
 ![Clicking Codex starts a session at the Atlas project root. Right-clicking Tests and choosing New Claude Here starts Claude Code inside Atlas/Tests.](docs/images/session-folders.png)
 
 - **At the project root**, click **Codex** or **Claude** in the session bar.
 - **In a subfolder**, right-click it and choose **New Codex Here**, **New Claude Here**, or **New Terminal Here**. The **+** menu also offers the current directory.
+- **To run a second session**, click the same tool again. Shellgrove numbers matching tabs, so you can switch between **Claude · Atlas** and **Claude · Atlas 2** with a click.
 - **For more room**, drag the divider or double-click a session tab to maximize it. Double-click again to restore the split.
 
-Sessions keep running when you switch projects or hide the panel. Closing an active session asks for confirmation. Quitting ends running processes. Shellgrove remembers recent folders between launches.
+## Switch between projects
+
+Open another folder with **⌘O**. Click a project tab to jump straight to its files and active session, or use **⌃Tab** and **⇧⌃Tab** to cycle through open projects.
+
+Sessions also keep running when you hide the panel. Shellgrove asks before closing a running session. Quitting stops all sessions, but Shellgrove remembers recent folders between launches.
 
 ## Organize and browse projects
 

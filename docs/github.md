@@ -4,11 +4,11 @@ Use **shellgrove** for the repository name.
 
 ## About
 
-Native macOS file manager with a built-in terminal. Keep Codex, Claude Code, and shell sessions in separate project tabs as you switch between repositories.
+Manage multiple Claude Code, Codex, and terminal sessions in one project on macOS. Switch between project tabs while every session keeps running.
 
 ## Topics
 
-`macos` `swift` `swiftui` `appkit` `file-manager` `file-browser` `terminal` `codex` `claude-code` `developer-tools` `xtermjs`
+`macos` `claude-code` `codex` `codex-cli` `terminal` `session-manager` `developer-tools` `file-manager` `file-browser` `swift` `swiftui` `appkit` `xtermjs`
 
 ## Social preview
 
