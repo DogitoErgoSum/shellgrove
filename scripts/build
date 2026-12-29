@@ -1,0 +1,37 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mode="${1:-release}"
+./scripts/swiftpm build -c "$mode" --disable-sandbox
+app="dist/Shellgrove.app"
+stage=$(mktemp -d .build/bundle.XXXXXX)
+bundle="$stage/Shellgrove.app"
+mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
+cp ".build/$mode/Explorer" "$bundle/Contents/MacOS/Explorer"
+cp Resources/Info.plist "$bundle/Contents/"
+cp Resources/AppIcon.icns "$bundle/Contents/Resources/"
+cp -R Resources/Terminal "$bundle/Contents/Resources/"
+identity="${CODE_SIGN_IDENTITY:--}"
+if [ "$identity" = "-" ] && [ -f .build/signing-identity ]; then
+    identity=$(cat .build/signing-identity)
+fi
+codesign --force --sign "$identity" "$bundle"
+codesign --verify --strict "$bundle"
+if [ "$identity" != "-" ]; then
+    printf '%s\n' "$identity" > .build/signing-identity
+fi
+mkdir -p dist
+if [ -d "$app" ]; then
+    # Replace files by rename. Never overwrite the mapped executable of a running app.
+    while IFS= read -r -d '' source; do
+        target="$app/${source#"$bundle"/}"
+        mkdir -p "$(dirname "$target")"
+        mv -f "$source" "$target"
+    done < <(find "$bundle" -type f -print0)
+    find "$bundle" -depth -type d -empty -delete
+else
+    mv "$bundle" "$app"
+fi
+rmdir "$stage"
+codesign --verify --strict "$app"
+echo "$PWD/$app"

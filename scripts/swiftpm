@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+# Compiled modules record absolute paths, so start them over when the repository has moved.
+if [ "$(cat .build/location 2>/dev/null || true)" != "$PWD" ]; then
+    rm -rf .build/modules .build/cache .build/*-apple-macosx
+    mkdir -p .build
+    printf '%s\n' "$PWD" > .build/location
+fi
+export CLANG_MODULE_CACHE_PATH="$PWD/.build/modules"
+export SWIFTPM_MODULECACHE_OVERRIDE="$CLANG_MODULE_CACHE_PATH"
+mkdir -p "$CLANG_MODULE_CACHE_PATH"
+exec swift "$@" --cache-path "$PWD/.build/cache" --config-path "$PWD/.build/config" --security-path "$PWD/.build/security"

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleExecutable</key><string>Explorer</string>
+  <key>CFBundleIconFile</key><string>AppIcon.icns</string>
+  <key>CFBundleIdentifier</key><string>local.projectexplorer.mac</string>
+  <key>CFBundleName</key><string>Shellgrove</string>
+  <key>CFBundleDisplayName</key><string>Shellgrove</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleDocumentTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeName</key><string>Folder</string>
+      <key>CFBundleTypeRole</key><string>Viewer</string>
+      <key>LSHandlerRank</key><string>Alternate</string>
+      <key>LSItemContentTypes</key><array><string>public.folder</string></array>
+    </dict>
+  </array>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Browse and manage projects on your Desktop and run sessions in those folders.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Browse and manage projects in Documents and run sessions in those folders.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Browse and manage files in Downloads and run sessions in those folders.</string>
+  <key>NSNetworkVolumesUsageDescription</key>
+  <string>Browse and manage projects on network volumes and run sessions there.</string>
+  <key>NSRemovableVolumesUsageDescription</key>
+  <string>Browse and manage projects on removable drives and run sessions there.</string>
+</dict>
+</plist>
